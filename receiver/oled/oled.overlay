@@ -1,0 +1,15 @@
+/* Same D2/D3 I2C wiring as the Sweep OLED. Move optional button and LED. */
+&button0 {
+    gpios = <&pro_micro 4 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+    label = "Pair button (D4)";
+};
+
+&activity_led {
+    gpios = <&pro_micro 5 GPIO_ACTIVE_HIGH>;
+    label = "Activity LED (D5)";
+};
+
+&i2c0 {
+    status = "okay";
+    clock-frequency = <100000>;
+};

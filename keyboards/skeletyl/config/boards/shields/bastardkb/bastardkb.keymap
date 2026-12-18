@@ -13,7 +13,7 @@
 
 // Layer definitions
 #define BASE    0
-#define ALT     1
+#define ALT_LAYER 1
 #define COL		2
 #define NUM     3
 #define FUN     4
@@ -55,7 +55,7 @@
 &kp Q       &kp X       &kp M       &kp W        &kp V                      &kp J           &kp F         &kp FSLH    &kp SEMI        &kp DOT
 &ht LGUI N  &ht LALT R  &ht LCTRL T &ht LSHFT S  &kp G                      &kp P           &ht RSHFT H   &ht RCTRL A &ht RALT E      &ht LGUI I
 &kp B       &kp L       &kp D       &kp C        &kp Z                      &kp K           &kp Y         &kp O       &kp U           &kp COMMA
-                        &kp ALT     &lt MED BSPC &lt FUN DEL                &lt NUM RET     &lt NAV SPACE &kp TAB
+                        &kp LALT     &lt MED BSPC &lt FUN DEL                &lt NUM RET     &lt NAV SPACE &kp TAB
             >;
         };
 
@@ -64,7 +64,7 @@
 &kp Q       &kp W       &kp E       &kp R        &kp T                      &kp Y           &kp U         &kp I       &kp O           &kp P
 &ht LGUI A  &ht LALT S  &ht LCTRL D &ht LSHFT F  &kp G                      &kp H           &ht RSHFT J   &ht RCTRL K &ht RALT L      &ht LGUI SEMI
 &kp Z       &kp X       &kp C       &kp V        &kp B                      &kp N           &kp M         &kp COMMA   &kp DOT         &kp FSLH
-                        &kp ALT     &lt MED BSPC &lt FUN DEL                &lt NUM RET     &lt NAV SPACE &kp TAB
+                        &kp LALT     &lt MED BSPC &lt FUN DEL                &lt NUM RET     &lt NAV SPACE &kp TAB
             >;
         };    
 	
@@ -73,7 +73,7 @@
     &kp Q       &kp W       &kp F       &kp P         &kp B                 &kp J           &kp L         &kp U       &kp Y           &kp SEMI
     &ht LGUI A  &ht LALT R  &ht LCTRL S &ht LSHFT T   &kp G                 &kp M           &ht RSHFT N   &ht RCTRL E &ht RALT I      &ht RGUI O
     &kp Z       &kp X       &kp C       &kp D         &kp V                 &kp K           &kp H         &kp COMMA   &kp DOT         &kp FSLH
-                            &kp ALT     &lt MED BSPC  &lt FUN DEL           &lt NUM RET     &lt NAV SPACE &kp TAB
+                            &kp LALT     &lt MED BSPC  &lt FUN DEL           &lt NUM RET     &lt NAV SPACE &kp TAB
             >;
         };
 
@@ -88,7 +88,7 @@
 
 	num_layer {
             bindings = <
-&kp BSLH   &kp LBKT   &kp LBR  &kp LPAR   &kp SQT      &kp GRAVE  &kp RPAR  &kp RBRC   &kp RBKT   &kp EQUAL
+&kp BSLH   &kp LBKT   &kp LBRC  &kp LPAR   &kp SQT      &kp GRAVE  &kp RPAR  &kp RBRC   &kp RBKT   &kp EQUAL
 &kp N1     &kp N2     &kp N3   &kp N4     &kp N5       &kp N6     &kp N7    &kp N8     &kp N9     &kp N0   
 &kp EXCL   &kp AT     &kp HASH &kp DLLR   &kp PRCNT    &kp CARET  &kp AMPS  &kp ASTRK  &kp MINUS  &kp UNDER
                       &none    &kp LSHFT  &kp LALT     &none      &trans    &none
@@ -120,7 +120,7 @@
 
         media_layer {
             bindings = <
-&sys_reset  &none     &none      &studio_unlock &bootloader     &bootloader   &to ALT       &to BASE      &to COL       &sys_reset
+&sys_reset  &none     &none      &studio_unlock &bootloader     &bootloader   &to ALT_LAYER       &to BASE      &to COL       &sys_reset
 &kp LGUI    &kp LALT  &kp LCTRL  &kp LSHFT      &out OUT_USB    &out OUT_BLE  &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
 &none       &none     &none      &none          &bt BT_CLR      &kp C_STOP    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3
                       &none      &trans         &none           &kp C_PP      &kp C_MUTE    &none

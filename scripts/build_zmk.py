@@ -42,6 +42,11 @@ def main(name):
             if "central" in entry:
                 args.extend(["-DCONFIG_ZMK_SPLIT=y",
                              "-DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=" + ("y" if entry["central"] else "n")])
+            if "central" in entry:
+                args.append("-DCONFIG_ZMK_BATTERY_REPORTING=y")
+            if entry.get("central"):
+                args.extend(["-DCONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y",
+                             "-DCONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY=y"])
             args.extend(shlex.split(entry.get("cmake-args", "")))
             run(args, base)
             resolved = (build / "zephyr" / ".config").read_text()
@@ -50,6 +55,11 @@ def main(name):
                     raise RuntimeError(f"{artifact}: wrong split role")
                 if entry["central"] and "CONFIG_BT=y" not in resolved:
                     raise RuntimeError(f"{artifact}: Bluetooth is disabled")
+                if entry["central"]:
+                    for option in ("ZMK_BATTERY_REPORTING", "ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING",
+                                   "ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY"):
+                        if f"CONFIG_{option}=y" not in resolved:
+                            raise RuntimeError(f"{artifact}: battery service option {option} is disabled")
             output = build / "zephyr" / "zmk.uf2"
             if not output.is_file() or output.stat().st_size == 0:
                 raise RuntimeError(f"{artifact}: UF2 not produced")

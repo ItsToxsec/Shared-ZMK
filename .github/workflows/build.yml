@@ -8,6 +8,36 @@ permissions:
   contents: read
 
 jobs:
+  pro-micro-oled-receiver:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jfedor2/hid-remapper
+          ref: ccc5e06ff14c9414b3eea2c32b799a0e25717dd3
+          path: upstream-oled
+      - name: Apply Shared-ZMK battery dashboard
+        run: python3 scripts/prepare_oled_receiver.py upstream-oled
+      - name: Build nice!nano v2 receiver
+        run: |
+          docker run --rm -v "$PWD/upstream-oled:/workdir/project" \
+            -w /workdir/project/firmware-bluetooth \
+            ghcr.io/zephyrproject-rtos/ci:v0.29.2 ./build.sh nice_nano
+      - name: Stage UF2 and verify application image
+        run: |
+          mkdir -p artifacts/pro-micro-oled-receiver
+          cp upstream-oled/firmware-bluetooth/artifacts/remapper_nice_nano.uf2 artifacts/pro-micro-oled-receiver/shared_pro_micro_oled.uf2
+          python3 scripts/verify_receiver_uf2.py artifacts/pro-micro-oled-receiver/shared_pro_micro_oled.uf2
+          cd artifacts/pro-micro-oled-receiver
+          sha256sum shared_pro_micro_oled.uf2 > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pro-micro-oled-receiver
+          path: artifacts/pro-micro-oled-receiver/
+          if-no-files-found: error
+
   raytac-receiver:
     runs-on: ubuntu-22.04
     timeout-minutes: 45

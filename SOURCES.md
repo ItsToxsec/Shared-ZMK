@@ -1,6 +1,8 @@
 # Source provenance
 
-Receiver: [jfedor2/hid-remapper](https://github.com/jfedor2/hid-remapper), MIT license; Raytac port from [lh-128/hid-remapper PR #339](https://github.com/jfedor2/hid-remapper/pull/339), commit `2e5519ebecd68fb4a3a4556bc65ef701e843b68d`. The upstream sources (including their licenses) are checked out at build time, not reproduced here.
+Primary OLED receiver: [jfedor2/hid-remapper release r2026-11-26](https://github.com/jfedor2/hid-remapper/releases/tag/r2026-11-26), commit `ccc5e06ff14c9414b3eea2c32b799a0e25717dd3`; the local `receiver/oled` source and preparation script add a battery dashboard and change two pin assignments.
+
+Optional receiver: [jfedor2/hid-remapper](https://github.com/jfedor2/hid-remapper), MIT license; Raytac port from [lh-128/hid-remapper PR #339](https://github.com/jfedor2/hid-remapper/pull/339), commit `2e5519ebecd68fb4a3a4556bc65ef701e843b68d`. The upstream sources (including their licenses) are checked out at build time, not reproduced here.
 
 Keyboard configuration snapshots from your repositories:
 
@@ -9,4 +11,4 @@ Keyboard configuration snapshots from your repositories:
 - [Ferris Sweep](https://github.com/ItsToxsec/FSweep-zmk/tree/924f7ada335488f87479e3dd51b3b4e27667b4a0) (`main`).
 - [Skeletyl](https://github.com/ItsToxsec/Skeletyl_zmk/tree/726195331988006dc960976218133a8a6c86ca28) (`Miryoku`, complete split).
 
-Original wiring and keymaps are preserved. Build manifests and matrices are pinned or adjusted for standalone BLE central/peripheral operation. Skeletyl enables pointing to support its existing keymap. No keymap changes were made in these four snapshots.
+Original wiring and keymaps are preserved. Build manifests and matrices are pinned or adjusted for standalone BLE central/peripheral operation. Skeletyl enables pointing to support its existing keymap. Skeletyl corrects the invalid `LBR` keycode to `LBRC`, renames the `ALT` layer macro to avoid collision with the modifier, explicitly uses `LALT` for its thumb Alt keys, and builds its existing Studio binding. The other keymaps are unchanged. Central builds enable split battery reporting and the Glove80 name is made explicit.
