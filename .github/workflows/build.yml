@@ -74,7 +74,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        keyboard: [urchin, ferris-sweep]
+        keyboard: [urchin, ferris-sweep, skeletyl]
     container:
       image: zmkfirmware/zmk-build-arm:stable
     steps:
@@ -117,3 +117,26 @@ jobs:
           name: glove80-firmware
           path: artifacts/glove80/
           if-no-files-found: error
+
+  package-shared:
+    name: Package all firmware (shared.zip)
+    runs-on: ubuntu-latest
+    needs: [pro-micro-oled-receiver, raytac-receiver, zmk-keyboards, glove80]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download firmware artifacts from this run
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded-artifacts
+          merge-multiple: false
+      - name: Verify and assemble all firmware
+        run: python3 scripts/package_shared.py downloaded-artifacts shared
+      # GitHub packages this artifact as shared.zip when downloaded.
+      # Do not pre-zip it; that would create an unnecessary nested archive.
+      - name: Upload shared.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: shared
+          path: shared/
+          if-no-files-found: error
+          overwrite: true

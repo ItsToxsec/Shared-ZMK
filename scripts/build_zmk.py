@@ -9,7 +9,7 @@ import tempfile
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ALLOWED = {"urchin", "ferris-sweep"}
+ALLOWED = {"urchin", "ferris-sweep", "skeletyl"}
 
 def run(argv, cwd):
     print("+", shlex.join(str(a) for a in argv), flush=True)
@@ -69,5 +69,5 @@ def main(name):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        raise SystemExit("Usage: build_zmk.py <urchin|ferris-sweep>")
+        raise SystemExit("Usage: build_zmk.py <urchin|ferris-sweep|skeletyl>")
     main(sys.argv[1])
