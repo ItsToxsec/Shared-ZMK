@@ -1,0 +1,8 @@
+.west/
+build/
+artifacts/
+combined/
+result/
+__pycache__/
+upstream/
+keyboards/glove80/src/

@@ -1,0 +1,26 @@
+manifest:
+    remotes:
+        # zmk official
+        - name: zmkfirmware
+          url-base: https://github.com/zmkfirmware
+          # bravekarma
+        - name: caksoylar
+          url-base: https://github.com/caksoylar
+          # kyek / duckyb
+        - name: duckyb
+          url-base: https://github.com/duckyb
+        - name: ItsToxsec
+          url-base: https://github.com/ItsToxsec
+    projects:
+        - name: zmk
+          remote: zmkfirmware
+          revision: v0.3.0
+          import: app/west.yml
+        - name: urchin-zmk-module
+          remote: duckyb
+          revision: a3ab64fa7779f82675695f3d7d17f705f840da25
+        - name: nice-view-sly
+          remote: ItsToxsec
+          revision: 9f9720349f07247c0b411fb83173450a39bd4260
+    self:
+        path: config
