@@ -12,3 +12,5 @@ Keyboard configuration snapshots from your repositories:
 - [Skeletyl](https://github.com/ItsToxsec/Skeletyl_zmk/tree/726195331988006dc960976218133a8a6c86ca28) (`Miryoku`, complete split).
 
 Original wiring and keymaps are preserved. Build manifests and matrices are pinned or adjusted for standalone BLE central/peripheral operation. Skeletyl enables pointing to support its existing keymap. Skeletyl corrects the invalid `LBR` keycode to `LBRC`, renames the `ALT` layer macro to avoid collision with the modifier, explicitly uses `LALT` for its thumb Alt keys, and builds its existing Studio binding. The other keymaps are unchanged. Central builds enable split battery reporting and the Glove80 name is made explicit.
+
+The Skeletyl Studio key positions follow the flat 3x5+3 layout geometry in [QMK's Skeletyl metadata](https://github.com/qmk/qmk_firmware/blob/master/keyboards/bastardkb/skeletyl/info.json). Only UI positions are taken from the geometry; the original ZMK scan GPIOs and matrix map are unchanged.

@@ -1,4 +1,6 @@
-# Shared ZMK keyboards — nRF52840 OLED universal receiver
+# Shared ZMK keyboards — testing branch
+
+**Testing branch:** Includes experimental Skeletyl firmware and a four-keyboard receiver dashboard. The [main branch](https://github.com/ItsToxsec/Shared-ZMK/tree/main) builds only Glove80, Urchin and Ferris Sweep.
 
 One USB receiver for **Glove80, Urchin, Ferris Sweep and Skeletyl**. It uses Bluetooth LE HID-over-GATT (HOGP) as a host, then presents standard USB HID reports to your computer. The receiver is not a ZMK split central. Each keyboard's own central still processes its keymap and talks to its other half.
 
@@ -86,7 +88,7 @@ Pair one complete keyboard at a time. Power off the other keyboards or put them 
 | Ferris Sweep | Left | Existing media/setup layer: BLE profile macros, BT clear |
 | Skeletyl | Left | Existing media layer: BLE profile selection, BLE/USB output and BT clear |
 
-Skeletyl uses the pin mapping and existing Bluetooth controls from your Miryoku branch, which defines both halves. No new pin mapping assumptions were needed.
+Skeletyl uses the pin mapping and existing Bluetooth controls from your Miryoku branch, which defines both halves. No new pin mapping assumptions were needed. Studio uses a 36-key flat layout with the existing matrix transform and right-half offset unchanged. This is a logical UI representation, not a model of the curved keywell.
 
 ## Testing and troubleshooting
 
