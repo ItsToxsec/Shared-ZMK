@@ -16,11 +16,11 @@
 
 LOG_MODULE_REGISTER(shared_screen, LOG_LEVEL_INF);
 
-#define NKEY 4
+#define NKEY 3
 #define OLED_ADDR 0x3c
 #define POLL_SECONDS 20
 
-static const char *const keyboard_names[NKEY] = {"GLOVE80", "URCHIN", "SWEEP", "SKELETYL"};
+static const char *const keyboard_names[NKEY] = {"GLOVE80", "URCHIN", "SWEEP"};
 struct peer {
     struct bt_conn *conn;
     int keyboard;
@@ -234,7 +234,7 @@ static void format_battery(char out[5], int value)
 static void draw(void)
 {
     bool online[NKEY] = {false};
-    int batteries[NKEY][2] = {{-1,-1},{-1,-1},{-1,-1},{-1,-1}};
+    int batteries[NKEY][2] = {{-1,-1},{-1,-1},{-1,-1}};
     unsigned int known = 0, unknown = 0;
     k_mutex_lock(&peer_lock, K_FOREVER);
     for (unsigned int i = 0; i < ARRAY_SIZE(peers); ++i) {
@@ -263,7 +263,7 @@ static void draw(void)
     }
     char status[22];
     if (unknown) snprintf(status, sizeof(status), "%u ONLINE + %u OTHER", known, unknown);
-    else snprintf(status, sizeof(status), "%u OF 4 ONLINE", known);
+    else snprintf(status, sizeof(status), "%u OF %d ONLINE", known, NKEY);
     row(7, status);
 }
 
